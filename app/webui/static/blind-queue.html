@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>纸间 · 300 条严格盲审</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="blind-queue.css">
+<link rel="stylesheet" href="review-drafts.css">
+</head>
+<body>
+<script>
+try {
+  var savedTheme = localStorage.getItem("p2w-theme");
+  if (savedTheme === "dark" || (!savedTheme &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+    document.body.classList.add("dark");
+  }
+} catch (e) {}
+</script>
+
+<div class="app-frame blind-app">
+  <header class="blind-head">
+    <div>
+      <a class="blind-back" href="/">← 返回纸间</a>
+      <h1>公式复核</h1>
+      <p>AI 草稿只供集中核对，不计入严格盲审；已完成的严格盲审记录不会被改写。</p>
+    </div>
+    <div class="blind-head-side">
+      <a class="blind-pass-badge" href="#blind-drafts">AI 辅助草稿箱</a>
+      <span id="blind-revision" class="blind-revision">队列未加载</span>
+    </div>
+  </header>
+
+  <section class="card blind-progress-card" aria-label="盲审进度">
+    <div class="blind-progress-head">
+      <div>
+        <strong id="blind-progress-text">正在读取严格盲审基线…</strong>
+        <p id="blind-progress-sub">AI 草稿和人工辅助复核不计入此统计</p>
+      </div>
+      <div class="blind-nav">
+        <span id="draft-current-summary" class="blind-load-state"></span>
+      </div>
+    </div>
+    <div class="blind-progress-track" aria-hidden="true">
+      <span id="blind-progress-bar"></span>
+    </div>
+    <div class="blind-stats">
+      <span>已审核 <b id="blind-reviewed">—</b> / <b id="blind-total">—</b></span>
+      <span>待审核 <b id="blind-pending">—</b></span>
+        <span>AI 草稿 <b id="draft-count-inline">0</b></span>
+        <span>需重审 <b id="draft-rereview-count">0</b></span>
+      <span>完整读数 <b id="blind-complete">—</b></span>
+      <span>辅助确认 <b id="draft-confirmed-inline">0</b></span>
+    </div>
+  </section>
+
+  <section id="blind-drafts" class="card draft-review-card" aria-label="AI辅助草稿集中复核">
+    <div class="draft-review-head">
+      <div>
+        <h2>AI 辅助草稿箱</h2>
+        <p>暂存不会标记为已审；你的确认另存于辅助复核区，不进入独立盲审统计。</p>
+      </div>
+      <div class="draft-review-stats" aria-live="polite">
+        <span>草稿 <b id="draft-count">0</b></span>
+        <span>人工确认 <b id="draft-confirmed-count">0</b></span>
+      </div>
+    </div>
+    <div class="draft-review-layout">
+      <nav class="draft-review-list" aria-label="待核对草稿">
+        <label for="draft-filter">查看</label>
+        <select id="draft-filter">
+          <option value="draft">待核对草稿</option>
+          <option value="all">全部记录</option>
+          <option value="confirmed">已人工确认</option>
+          <option value="rereview">已暂停 · 需重审</option>
+          <option value="empty">尚无草稿</option>
+        </select>
+        <div id="draft-list-items" class="draft-list-items"></div>
+      </nav>
+      <div class="draft-review-detail">
+        <div class="draft-review-images">
+          <section><h3>来源 PDF 原页</h3><img id="draft-page-image" alt="草稿来源 PDF 原页"></section>
+          <section><h3>匿名公式裁图</h3><img id="draft-crop-image" alt="匿名公式裁图"></section>
+        </div>
+        <p id="draft-review-id" class="draft-active-id">选择一条草稿或未审记录</p>
+        <div id="draft-editor" class="draft-editor" hidden>
+          <label>辅助读数<textarea id="draft-reading" rows="3" placeholder="图像里实际可见的公式"></textarea></label>
+          <div class="draft-select-row">
+            <label>公式类型<select id="draft-type"><option value="inline">行内</option><option value="display">独立公式</option><option value="ambiguous">含混</option><option value="unreadable">无法辨认</option></select></label>
+            <label>裁图边界<select id="draft-boundary"><option value="complete">边界完整</option><option value="partial">局部裁片</option><option value="multiple_formulas">多个公式</option><option value="unresolved">无法判断</option></select></label>
+          </div>
+          <label>疑点与依据<textarea id="draft-note" rows="3" placeholder="不确定的符号、裁切情况或原页位置"></textarea></label>
+          <p class="draft-warning">这里的保存只暂存 AI 草稿。人工确认需填写真实审核者，并由你亲自点击确认；不回写独立盲审队列。</p>
+          <label id="draft-rereview-attest" class="draft-rereview-attest" hidden><input id="draft-rereview-attest-check" type="checkbox">我已重新逐项对照这条记录的完整原页与对应目标裁图，已修正读数和边界。该确认属于 AI 辅助复核，不计入独立盲审。</label>
+          <label>审核者（仅你核对后填写）<input id="draft-reviewer" type="text" maxlength="80" autocomplete="name"></label>
+          <div class="draft-actions">
+            <button id="draft-save" type="button" class="btn-ghost">暂存草稿</button>
+            <button id="draft-confirm" type="button" class="btn-primary">我已核对，确认辅助复核</button>
+            <button id="draft-unable" type="button" class="btn-ghost">我核对后仍无法判断</button>
+          </div>
+          <button id="draft-quarantine" type="button" class="btn-ghost draft-quarantine">暂停所有未确认草稿并标记重审</button>
+          <p id="draft-status" class="draft-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="blind-foot">
+    <p>辅助草稿只用于集中人工核对；无法判断或局部裁片请保留疑点，不要猜补。</p>
+    <p>草稿：<code>.runtime/ai-review-drafts.json</code> · 辅助确认：<code>.runtime/ai-review-drafts.confirmations.json</code></p>
+  </footer>
+</div>
+<script src="review-drafts.js"></script>
+</body>
+</html>

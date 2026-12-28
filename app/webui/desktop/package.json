@@ -1,0 +1,71 @@
+{
+  "name": "office-toolbox-desktop",
+  "productName": "纸间",
+  "version": "1.1.0",
+  "description": "PDF 转 Word + 合并拆分 本地离线工具箱 —— 薄 Electron 宿主(Host 为本地 Python HTTP 服务)",
+  "main": "main.js",
+  "author": "pdf2docx-spec",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis dir"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.pdf2docxspec.toolbox",
+    "productName": "纸间",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../server.py",
+        "to": "webui/server.py"
+      },
+      {
+        "from": "../static",
+        "to": "webui/static"
+      },
+      {
+        "from": "../../../scripts",
+        "to": "scripts",
+        "filter": [
+          "**/*",
+          "!__pycache__/**",
+          "!*.bak"
+        ]
+      },
+      {
+        "from": "portable/python",
+        "to": "python"
+      },
+      {
+        "from": "portable/packages",
+        "to": "packages"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "dir"
+      ],
+      "artifactName": "纸间-试用版-v${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "纸间-安装包-v${version}.${ext}"
+    }
+  }
+}

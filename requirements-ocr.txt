@@ -1,0 +1,29 @@
+# 扫描件 OCR 依赖（可选组件，主流程不需要）
+#
+# 两个引擎，用 `--engine auto|winrt|rapidocr` 选择。auto 优先 winrt（零下载）。
+# 选哪个别靠感觉：用 scripts 同级的 bench_ocr.py 在同一批样本、同一套指标
+# （中文召回 / 内容召回 / 内容准确）上对拍后再定。
+#
+# ---------------------------------------------------------------
+# 引擎一：winrt —— Windows 系统自带 OCR（Windows.Media.Ocr）
+#   零模型下载、完全离线、仅 Windows、支持简体中文
+#   依赖系统语言包：需在「设置 → 时间和语言 → 语言和区域」为目标语言
+#   添加「可选功能 → 光学字符识别」
+# ---------------------------------------------------------------
+winrt-runtime
+winrt-Windows.Media.Ocr
+winrt-Windows.Graphics.Imaging
+winrt-Windows.Storage
+winrt-Windows.Storage.Streams
+winrt-Windows.Foundation
+winrt-Windows.Foundation.Collections
+winrt-Windows.Globalization
+
+# ---------------------------------------------------------------
+# 引擎二：RapidOCR —— ONNX Runtime 版 PaddleOCR 中文模型（可选增强）
+#   Apache-2.0；**不需要 torch / paddle**，纯 onnxruntime；跨平台
+#   模型在首次识别时自动下载（约数十 MB），之后完全离线
+#   若只需要系统 OCR，下面两行不必装
+# ---------------------------------------------------------------
+# rapidocr
+# onnxruntime

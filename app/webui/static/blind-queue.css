@@ -1,0 +1,490 @@
+.blind-app {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 22px 24px 40px;
+}
+
+.blind-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.blind-head h1 {
+  margin: 6px 0 6px;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.02em;
+}
+
+.blind-head p {
+  margin: 0;
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.blind-back {
+  color: var(--primary-deep);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.blind-back:hover { text-decoration: underline; }
+
+.blind-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.blind-pass-badge,
+.blind-trial-badge,
+.blind-record-state {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.blind-pass-badge {
+  color: var(--warn);
+  background: var(--warn-bg);
+  border: 1px solid color-mix(in srgb, var(--warn) 18%, transparent);
+}
+
+.blind-revision {
+  color: var(--muted);
+  font-size: 11px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.blind-progress-card {
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.blind-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+}
+
+.blind-progress-head strong {
+  display: block;
+  font-size: 17px;
+}
+
+.blind-progress-head p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.blind-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.blind-progress-track {
+  height: 8px;
+  margin: 14px 0 10px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.blind-progress-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary-deep), var(--primary));
+  transition: width 220ms ease;
+}
+
+.blind-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.blind-stats b { color: var(--fg); }
+
+.blind-jump-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.blind-jump-row select {
+  max-width: 380px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.blind-load-state { color: var(--muted); }
+.blind-load-state.is-bad { color: var(--bad); }
+.blind-load-state.is-ok { color: var(--ok); }
+
+.blind-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(430px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.blind-page-card,
+.blind-review-card { padding: 18px; }
+
+.blind-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.blind-card-head h2 {
+  margin: 2px 0 0;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.blind-kicker {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.blind-page-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.blind-icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.blind-icon-btn:hover { background: var(--card-2); }
+
+.blind-text-link {
+  margin-left: 4px;
+  color: var(--primary-deep);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.blind-text-link:hover { text-decoration: underline; }
+
+.blind-page-viewport {
+  height: min(74vh, 940px);
+  min-height: 460px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #e9edf3;
+  padding: 14px;
+}
+
+body.dark .blind-page-viewport { background: #0b0f16; }
+
+.blind-page-viewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(20, 28, 45, 0.16);
+}
+
+.blind-hint {
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.blind-empty {
+  margin: 0;
+  padding: 60px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.blind-record-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.blind-trial-badge {
+  color: var(--primary-deep);
+  background: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+.blind-record-state {
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.blind-record-state.is-done {
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.blind-record-state.is-unresolved {
+  color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.blind-crop-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  max-height: 330px;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background:
+    linear-gradient(45deg, rgba(120, 130, 150, 0.06) 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(-45deg, rgba(120, 130, 150, 0.06) 25%, transparent 25%) 0 8px / 16px 16px,
+    #fff;
+}
+
+.blind-crop-label {
+  margin: 2px 2px 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body.dark .blind-crop-frame {
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%) 0 8px / 16px 16px,
+    #f4f5f7;
+}
+
+.blind-context {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-2);
+}
+
+.blind-context summary {
+  padding: 9px 12px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.blind-context[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.blind-context-frame {
+  max-height: 260px;
+  padding: 12px;
+  overflow: auto;
+  background: #fff;
+}
+
+.blind-context-frame img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.blind-crop-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  min-width: 120px;
+  object-fit: contain;
+}
+
+.blind-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 11px 2px 4px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.blind-meta b { color: var(--fg); }
+.blind-meta span:last-child { margin-left: auto; }
+
+.blind-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.blind-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.blind-field em {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.blind-field input,
+.blind-field select,
+.blind-field textarea,
+.blind-jump-row select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--card-2);
+  color: var(--fg);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.blind-field textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.5;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.blind-field input:focus,
+.blind-field select:focus,
+.blind-field textarea:focus,
+.blind-jump-row select:focus {
+  outline: 2px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  outline-offset: 1px;
+}
+
+.blind-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.blind-attest {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--card-2);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.blind-attest input {
+  margin: 3px 0 0;
+  accent-color: var(--primary);
+  flex: none;
+}
+
+.blind-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-top: 2px;
+}
+
+.blind-actions .btn-primary,
+.blind-actions .btn-ghost { min-height: 40px; }
+
+.blind-unable-btn {
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 26%, var(--border));
+}
+
+.blind-save-status {
+  min-height: 20px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.blind-save-status.is-ok { color: var(--ok); }
+.blind-save-status.is-bad { color: var(--bad); }
+.blind-save-status.is-warn { color: var(--warn); }
+
+.blind-foot {
+  margin-top: 14px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.blind-foot p { margin: 4px 0; }
+.blind-foot code { font-size: 11.5px; }
+
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 1040px) {
+  .blind-grid { grid-template-columns: 1fr; }
+  .blind-page-viewport { height: 62vh; min-height: 380px; }
+}
+
+@media (max-width: 680px) {
+  .blind-app { padding: 16px 12px 32px; }
+  .blind-head,
+  .blind-progress-head { flex-direction: column; align-items: stretch; }
+  .blind-head-side { align-items: flex-start; }
+  .blind-nav { justify-content: flex-start; }
+  .blind-field-row { grid-template-columns: 1fr; }
+  .blind-meta span:last-child { margin-left: 0; }
+}

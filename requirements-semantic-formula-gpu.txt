@@ -1,0 +1,6 @@
+# Optional CUDA runtime for PP-FormulaNet_plus-L secondary review.
+# Install with: setup_semantic.ps1 -IncludeFormulaGPU
+paddleocr==3.7.0
+paddlex==3.7.2
+tokenizers==0.23.3
+ftfy==6.3.1

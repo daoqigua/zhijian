@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>纸间 · PDF 转 Word</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+</head>
+<body>
+
+
+<div class="app-frame">
+<header class="topbar">
+  <div class="tb-brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2DD4BF"/>
+          <stop offset="1" stop-color="#4F46E5"/>
+        </linearGradient>
+        <linearGradient id="lgArrow" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#F97316"/>
+          <stop offset="1" stop-color="#FDBA74"/>
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lgBg)"/>
+      <path d="M12 9h11l6 6v16a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z"
+            fill="#FFFFFF" opacity=".92"/>
+      <path d="M23 9l6 6h-6V9z" fill="#FFFFFF" opacity=".55"/>
+      <path d="M15 19h8M15 24h8M15 29h5" stroke="#0D9488" stroke-width="1.8"
+            stroke-linecap="round" opacity=".55"/>
+      <path d="M8 32L30 10" stroke="url(#lgArrow)" stroke-width="3.4"
+            stroke-linecap="round"/>
+      <path d="M30 10l-6.2 1.2 5 5z" fill="#F97316"/>
+    </svg>
+    <span class="tb-name">纸间</span>
+    <span class="tb-tag">本地离线 · 免费无上传</span>
+  </div>
+  <nav class="pill-nav" aria-label="工具导航">
+    <button type="button" class="pill is-active" data-nav="p2w">PDF 转 Word</button>
+    <button type="button" class="pill" data-nav="workbench">公式质量审核</button>
+    <button type="button" class="pill" data-nav="pdf">合并拆分</button>
+    <button type="button" class="pill" data-nav="wm">水印加密</button>
+    <button type="button" class="pill" data-nav="img">图片处理</button>
+    <button type="button" class="pill" data-nav="cv">压缩转图</button>
+  </nav>
+  <div class="tb-actions">
+    <button type="button" class="icon-btn" id="btn-theme"
+            aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><path
+        fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0
+        2.2V22h0v-2.8zM12 2v2.8M4.9 4.9l2 2M2 12h2.8M19.2 12H22M17.1 17.1l2
+        2M4.9 19.1l2-2" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path
+        fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1
+        0 11 11z"/></svg>
+    </button>
+    <span class="ver">v1.1.0</span>
+  </div>
+</header>
+
+<div class="app-body">
+<aside class="rail" aria-label="工具">
+  
+  <nav class="rail-nav">
+    <button type="button" class="rail-btn is-active" id="nav-p2w"
+            aria-current="page" title="PDF 转 Word">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
+        d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8
+        1.5V7h3.5L14 3.5zM8 11h8v1.6H8V11zm0 4h8v1.6H8V15zm0 4h5v1.6H8V19z"/></svg>
+    </button>
+    <button type="button" class="rail-btn" id="nav-workbench" title="公式质量审核">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
+        d="M5 3h11l3 3v15H5V3zm2 3v12h10V8h-3V6H7zm1 4h8v2H8V10zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+    </button>
+    <button type="button" class="rail-btn" id="nav-pdf" title="PDF 合并拆分">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
+        d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm12.5 0h2v2.5H21v2h-2.5V20h-2v-2.5H14v-2h2.5V13z"/></svg>
+    </button>
+    <button type="button" class="rail-btn" id="nav-wm" title="PDF 水印加密">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
+        d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1
+        6h2v2h-2V7zm0 4h2v6h-2v-6z"/></svg>
+    </button>
+    <button type="button" class="rail-btn" id="nav-img" title="图片批量处理">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
+        d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1
+        1-1zm1 12.5 4.5-5 3 3.5L15 13l4 4.5H5zM8.5 9a1.5 1.5 0 1 0 0 3 1.5
+        1.5 0 0 0 0-3z"/></svg>
+    </button>
+    <button type="button" class="rail-btn" id="nav-cv" title="PDF 压缩转图片">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
+        d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 3.5h2.5V19h2v-2.5H20v-2h-2.5V12h-2v2.5H13v2z"/></svg>
+    </button>
+    <span class="rail-btn is-soon" title="更多工具 敬请期待">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM7.5 10.5a1.5 1.5 0 1 1 0
+        3 1.5 1.5 0 0 1 0-3zm4.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm4.5
+        0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>
+    </span>
+  </nav>
+</aside>
+
+<main class="page">
+<div class="page-head">
+  <div>
+    <h2 id="tb-h">PDF 转 Word</h2>
+    <p id="tb-p">拖进来就转 · 转完出质量报告</p>
+  </div>
+  <p class="page-hint">文件只在本机处理，不上传</p>
+</div>
+
+<!-- ================= 工具一: PDF 转 Word ================= -->
+<section class="pane" id="pane-p2w">
+  <section class="card mode-card" aria-label="转换模式">
+    <div class="mode-head">
+      <h3>转换模式</h3>
+      <p>不确定就用「自动」——识别到版面/内容自动选路线</p>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="转换模式">
+      <button type="button" class="seg-btn is-on" data-mode="auto"
+              role="radio" aria-checked="true">自动</button>
+      <button type="button" class="seg-btn" data-mode="layout"
+              role="radio" aria-checked="false">保版式</button>
+      <button type="button" class="seg-btn" data-mode="content"
+              role="radio" aria-checked="false">内容重建</button>
+      <button type="button" class="seg-btn" data-mode="semantic"
+              role="radio" aria-checked="false">高质量重建（试验）</button>
+    </div>
+    <label class="math-boost" title="用 AI 识别复杂公式（嵌套分数等），每个公式约需 10-20 秒">
+      <input type="checkbox" id="math-boost">
+      公式识别增强（AI，较慢）
+    </label>
+    <div id="semantic-options" class="semantic-options" hidden>
+      <label>识别引擎 <select id="semantic-engine"><option value="paddle">PaddleOCR</option><option value="docling">Docling</option></select></label>
+      <label>计算设备 <select id="semantic-device"><option value="auto">自动</option><option value="cuda">NVIDIA GPU</option><option value="cpu">CPU（较慢）</option></select></label>
+      <p>按阅读顺序重新排版；首次使用需先安装本地模型。模型输出尚未经独立基准验证，公式应逐项对照原图复核。</p>
+    </div>
+  </section>
+
+  <section class="card drop" id="dropzone" tabindex="0" role="button"
+           aria-label="添加 PDF 文件：把文件拖到这里，或按回车选择文件">
+    <span class="drop-badge">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 6l9 10h-6v12h-6V16h-6L24 6z" fill="currentColor"/>
+        <path d="M10 32v6a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4v-6" fill="none"
+              stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <p class="drop-main">把 PDF 拖到这里，或点击选择文件</p>
+    <p class="drop-sub">扫描件盖章件也能转 · 可多选 · 支持整个文件夹 · 只在本机处理</p>
+    <div class="drop-alt">
+      <button type="button" class="btn-ghost" id="btn-pick">选择文件</button>
+      <button type="button" class="btn-ghost" id="btn-pick-dir">选择文件夹</button>
+    </div>
+    <input type="file" id="file-pick" accept=".pdf,application/pdf" multiple hidden>
+    <input type="file" id="dir-pick" webkitdirectory hidden>
+  </section>
+
+  <section class="actions">
+    <button type="button" class="btn-primary" id="btn-run">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5z"
+        fill="currentColor"/></svg>开始转换
+    </button>
+    <button type="button" class="btn-ghost" id="btn-clear">清空列表</button>
+    <div class="progress" id="progress" hidden>
+      <span class="progress-label" id="progress-label"></span>
+      <span class="progress-track" role="progressbar"
+            aria-valuemin="0" aria-valuemax="100" id="progress-track">
+        <span class="progress-bar" id="progress-bar"></span>
+      </span>
+    </div>
+  </section>
+
+  <div class="banner" id="banner" hidden role="status"></div>
+  <p class="statusline" id="statusline" role="status">就绪。选好文件点「开始转换」。</p>
+
+  <section class="card list-card" aria-label="文件清单">
+    <div class="list-head">
+      <h3 id="list-title">文件清单（0）</h3>
+      <p>点文件名展开详细报告</p>
+    </div>
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="40"
+        height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M20 14V8a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-6"
+        fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/>
+        <path d="M18 30h20M18 38h20M18 46h12" stroke="currentColor"
+        stroke-width="3" stroke-linecap="round"/></svg>
+      <p>还没有文件——拖一个 PDF 进来试试</p>
+    </div>
+    <ul class="filelist" id="filelist"></ul>
+  </section>
+
+  <section id="formula-review" class="card formula-review" hidden aria-labelledby="formula-review-title">
+    <div class="list-head"><h3 id="formula-review-title">公式复核</h3><div class="formula-actions"><button id="review-next" type="button" class="btn-ghost">下一条待复核</button><button id="review-close" type="button" class="btn-ghost">收起</button></div></div>
+    <p>请将候选公式与原 PDF 裁图逐项核对。预览只展示 LaTeX 排版，不证明公式正确；确认仅记录你的复核。</p>
+    <p id="review-summary" role="status"></p>
+    <div id="review-formulas"></div>
+    <button id="review-reexport" type="button" class="btn-primary">重新导出 Word</button>
+    <p id="review-status" role="status"></p>
+  </section>
+  <p class="foot">输出位置：<span id="outdir">…</span> · 产物不覆盖旧文件</p>
+</section>
+
+<!-- ================= 工具二: 公式质量审核 ================= -->
+<section class="pane" id="pane-workbench" hidden>
+  <section class="card wb-toolbar" aria-label="公式审核控制">
+    <div class="wb-toolbar-main">
+      <label>待审核文件
+        <select id="wb-job"><option value="">请选择已完成的高质量重建任务</option></select>
+      </label>
+      <label>审核者
+        <input id="wb-reviewer" type="text" maxlength="80" placeholder="填写真实审核者">
+      </label>
+      <label>筛选
+        <select id="wb-filter">
+          <option value="">全部公式</option>
+          <option value="pending">待审核</option>
+          <option value="kind:inline">行内公式</option>
+          <option value="kind:display">独立公式</option>
+          <option value="kind:complex">复杂公式</option>
+          <option value="mismatch">模型结果不一致</option>
+          <option value="low">低置信度</option>
+          <option value="human_corrected">已修改</option>
+          <option value="human_approved">已确认</option>
+          <option value="unresolved">无法判断</option>
+        </select>
+      </label>
+      <button id="wb-blind-mode" type="button" class="btn-ghost">全页公式检查</button>
+      <a class="btn-ghost wb-blind-link" href="/blind-queue.html">300 条严格盲审</a>
+    </div>
+    <div id="wb-progress" class="wb-progress" role="status">选择任务后显示审核进度</div>
+    <div class="wb-progress-track" aria-hidden="true"><span id="wb-progress-bar"></span></div>
+    <p id="wb-status" class="wb-status" role="status">审核记录只保存在本机；快捷键在 LaTeX 编辑框内停用。</p>
+  </section>
+
+  <div class="wb-layout">
+    <section class="card wb-column" id="wb-pdf-column" aria-label="PDF 原始内容">
+      <div class="wb-column-head">
+        <div><span class="wb-kicker">原始内容</span><h3>PDF 页面</h3></div>
+        <div class="wb-page-actions">
+          <button id="wb-prev-page" type="button" class="btn-ghost" title="上一页">上一页</button>
+          <span id="wb-page-label">第 1 页</span>
+          <button id="wb-next-page" type="button" class="btn-ghost" title="下一页">下一页</button>
+          <button id="wb-zoom-out" type="button" class="btn-ghost" aria-label="缩小页面">−</button>
+          <button id="wb-zoom-in" type="button" class="btn-ghost" aria-label="放大页面">＋</button>
+        </div>
+      </div>
+      <p id="wb-blind-hint" class="wb-blind-hint" hidden>先独立检查整页并标记公式，再锁定第一轮；锁定后才会显示模型检测框。</p>
+      <div id="wb-page-viewport" class="wb-page-viewport">
+        <p id="wb-page-empty" class="wb-empty-state">请选择已完成的高质量重建任务</p>
+        <div id="wb-page-stage" class="wb-page-stage">
+          <img id="wb-page-image" alt="PDF 完整页面" draggable="false" hidden>
+          <div id="wb-page-overlay" class="wb-page-overlay" aria-label="页面公式标记层"></div>
+        </div>
+      </div>
+      <div class="wb-crop">
+        <p class="wb-kicker">模型定位裁图（仅辅助）</p>
+        <img id="wb-formula-image" alt="当前公式裁剪图" hidden>
+      </div>
+    </section>
+
+    <section class="card wb-column" id="wb-result-column" aria-label="公式识别结果">
+      <div class="wb-column-head">
+        <div><span class="wb-kicker">识别候选</span><h3 id="wb-formula-title">未选择公式</h3></div>
+        <span id="wb-review-state" class="wb-state">待审核</span>
+      </div>
+      <dl class="wb-meta">
+        <div><dt>公式 ID</dt><dd id="wb-formula-id">—</dd></div>
+        <div><dt>页码</dt><dd id="wb-formula-page">—</dd></div>
+        <div><dt>置信度</dt><dd id="wb-confidence">—</dd></div>
+        <div><dt>来源 SHA-256</dt><dd id="wb-source-hash" class="wb-hash">—</dd></div>
+      </dl>
+      <div id="wb-candidates" class="wb-candidates"></div>
+      <label class="wb-field" for="wb-latex">当前最终 LaTeX</label>
+      <textarea id="wb-latex" rows="4" maxlength="20000" spellcheck="false"></textarea>
+      <label class="wb-field" for="wb-error-type">错误类型（标记错误时必填）</label>
+      <input id="wb-error-type" type="text" maxlength="200" placeholder="例如：漏写指数、符号错误、定位错误">
+      <div class="wb-actions">
+        <button id="wb-approve" type="button" class="btn-primary">确认正确 <kbd>Enter</kbd></button>
+        <button id="wb-reject" type="button" class="btn-ghost">确认错误 <kbd>E</kbd></button>
+        <button id="wb-correct" type="button" class="btn-ghost">保存修改 <kbd>M</kbd></button>
+        <button id="wb-unresolved" type="button" class="btn-ghost">无法判断 <kbd>U</kbd></button>
+        <button id="wb-skip" type="button" class="btn-ghost">跳过 <kbd>Space</kbd></button>
+        <button id="wb-undo" type="button" class="btn-ghost">撤销 <kbd>Ctrl+Z</kbd></button>
+      </div>
+      <nav class="wb-record-nav" aria-label="公式列表">
+        <button id="wb-record-prev" type="button" class="btn-ghost">上一条</button>
+        <span id="wb-record-position">0 / 0</span>
+        <button id="wb-record-next" type="button" class="btn-ghost">下一条</button>
+      </nav>
+      <div id="wb-blind-controls" class="wb-blind-controls" hidden>
+        <p>在整页上拖框标记你独立找到的公式。保存盲审后，模型框才会显示。</p>
+        <button id="wb-blind-save" type="button" class="btn-primary">锁定本轮盲审</button>
+      </div>
+      <div id="wb-comparison-controls" class="wb-blind-controls" hidden>
+        <p>第二阶段：为每个未与首轮公式框重叠的模型框裁决。模型发现但盲审漏掉的真实公式应确认，确认不出的才标为误检。</p>
+        <label class="wb-comparison-action">点击模型框时
+          <select id="wb-comparison-action">
+            <option value="accepted">确认为真实公式</option>
+            <option value="false">标为误检</option>
+          </select>
+        </label>
+        <p id="wb-comparison-selection" class="wb-comparison-selection">真实公式：0　误检：0　待裁决：0</p>
+        <button id="wb-comparison-save" type="button" class="btn-primary">保存全页对照结果</button>
+        <button id="wb-blind-reveal" type="button" class="btn-ghost">显示模型检测框</button>
+      </div>
+      <p id="wb-history" class="wb-history">尚无审核历史</p>
+    </section>
+
+    <section class="card wb-column" id="wb-preview-column" aria-label="数学公式预览">
+      <div class="wb-column-head">
+        <div><span class="wb-kicker">实时排版</span><h3>公式预览</h3></div>
+      </div>
+      <p class="wb-preview-note">预览只检查 LaTeX 排版，不证明公式识别正确。</p>
+      <div id="wb-preview" class="wb-preview" aria-live="polite"></div>
+      <div class="wb-export-block">
+        <h4>Word 关联</h4>
+        <p>修改公式会更新语义 IR，并将旧 DOCX 标记为过期。重新导出会核对实际 OMML 后再允许下载。</p>
+        <button id="wb-export-word" type="button" class="btn-primary">重新生成并核验 Word</button>
+        <a id="wb-download-word" class="btn-ghost" hidden>下载已核验 Word</a>
+      </div>
+      <div class="wb-export-block">
+        <h4>验收数据导出</h4>
+        <p>官方真值、模型候选与当前人工验收数据分开保存，所有导出均附 PDF SHA-256。</p>
+        <div class="wb-export-links">
+          <a href="#" data-wb-export="json">JSON</a>
+          <a href="#" data-wb-export="csv">CSV</a>
+          <a href="#" data-wb-export="progress">进度报告</a>
+          <a href="#" data-wb-export="errors">错误报告</a>
+          <a href="#" data-wb-export="corrections">修正记录</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= 工具二: PDF 合并拆分 ================= -->
+<section class="pane" id="pane-pdf" hidden>
+  <section class="card mode-card" aria-label="PDF 功能">
+    <div class="mode-head">
+      <h3>功能</h3>
+      <p>多份按顺序合成一份，或按页码范围拆成几份</p>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="PDF 功能">
+      <button type="button" class="seg-btn is-on" data-pf="merge"
+              role="radio" aria-checked="true">合并</button>
+      <button type="button" class="seg-btn" data-pf="split"
+              role="radio" aria-checked="false">拆分</button>
+    </div>
+  </section>
+
+  <section class="card drop" id="pdf-drop" tabindex="0" role="button"
+           aria-label="添加 PDF 文件：把文件拖到这里，或按回车选择文件">
+    <span class="drop-badge">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="10" y="6" width="18" height="24" rx="3" fill="none"
+              stroke="currentColor" stroke-width="3"/>
+        <rect x="20" y="18" width="18" height="24" rx="3" fill="none"
+              stroke="currentColor" stroke-width="3"/>
+      </svg>
+    </span>
+    <p class="drop-main">把 PDF 拖到这里，或点击选择文件</p>
+    <p class="drop-sub">合并可多选 · 拆分取第一份 · 只在本机处理</p>
+    <div class="drop-alt">
+      <button type="button" class="btn-ghost" id="pdf-pick-btn">选择文件</button>
+    </div>
+    <input type="file" id="pdf-pick" accept=".pdf,application/pdf" multiple hidden>
+  </section>
+
+  <!-- 合并视图 -->
+  <div id="pdf-merge-view">
+    <section class="actions">
+      <button type="button" class="btn-primary" id="btn-merge">合并成一份</button>
+      <button type="button" class="btn-ghost" id="btn-pdf-clear">清空</button>
+    </section>
+    <section class="card list-card">
+      <div class="list-head">
+        <h3 id="merge-title">合并顺序（0）</h3>
+        <p>排在前面的页码在前 · 用 ↑ ↓ 调整</p>
+      </div>
+      <p class="empty" id="merge-empty">先添加 2 个以上 PDF</p>
+      <ul class="filelist" id="merge-list"></ul>
+    </section>
+  </div>
+
+  <!-- 拆分视图 -->
+  <div id="pdf-split-view" hidden>
+    <section class="card field-card">
+      <label class="field-label" for="split-ranges">页码范围</label>
+      <input class="field-input" id="split-ranges" type="text"
+             placeholder="例如 1-3,5,8-10" autocomplete="off">
+      <p class="field-help">每个范围出一份 PDF；多个范围自动打包成 zip。
+        中文逗号也认。</p>
+    </section>
+    <section class="actions">
+      <button type="button" class="btn-primary" id="btn-split">按范围拆分</button>
+      <button type="button" class="btn-ghost" id="btn-pdf-clear2">清空</button>
+    </section>
+    <section class="card list-card">
+      <div class="list-head">
+        <h3>待拆分文件</h3>
+        <p>一次拆一份（多选时取第一份）</p>
+      </div>
+      <p class="empty" id="split-empty">先添加一个 PDF</p>
+      <ul class="filelist" id="split-list"></ul>
+    </section>
+  </div>
+
+  <div class="banner" id="pdf-banner" hidden role="status"></div>
+  <section class="card list-card" id="pdf-result-card" hidden>
+    <div class="list-head">
+      <h3>产物</h3>
+      <p>同样保存在输出文件夹，不覆盖旧文件</p>
+    </div>
+    <ul class="filelist" id="pdf-results"></ul>
+  </section>
+  <p class="statusline" id="pdf-status" role="status">添加 PDF 后开始。</p>
+</section>
+
+<!-- ================= 工具三: 图片批量处理 ================= -->
+<section class="pane" id="pane-img" hidden>
+  <section class="card mode-card" aria-label="输出格式">
+    <div class="mode-head">
+      <h3>输出格式</h3>
+      <p>压缩体积 / 转格式 / 改尺寸，一次批量搞定</p>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="输出格式">
+      <button type="button" class="seg-btn is-on" data-ifmt="keep"
+              role="radio" aria-checked="true">保持原格式</button>
+      <button type="button" class="seg-btn" data-ifmt="jpeg"
+              role="radio" aria-checked="false">JPG</button>
+      <button type="button" class="seg-btn" data-ifmt="png"
+              role="radio" aria-checked="false">PNG</button>
+      <button type="button" class="seg-btn" data-ifmt="webp"
+              role="radio" aria-checked="false">WebP</button>
+    </div>
+  </section>
+
+  <section class="card field-card">
+    <div class="field-row">
+      <div class="field-col">
+        <label class="field-label" for="img-quality">质量（JPG/WebP 用）</label>
+        <input class="field-input" id="img-quality" type="number"
+               min="1" max="95" value="80">
+        <p class="field-help">80 接近无损；要更小可试 60</p>
+      </div>
+      <div class="field-col">
+        <label class="field-label" for="img-maxside">最长边（像素）</label>
+        <input class="field-input" id="img-maxside" type="number"
+               min="0" max="20000" placeholder="不改">
+        <p class="field-help">手机照片发微信 2000 就够；留空=不改尺寸</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card drop" id="img-drop" tabindex="0" role="button"
+           aria-label="添加图片：把图片拖到这里，或按回车选择文件">
+    <span class="drop-badge">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36"
+        height="28" rx="4" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="17" cy="20" r="3.4" fill="currentColor"/>
+        <path d="M10 34l8-8 5 5 7-9 8 12" fill="none" stroke="currentColor"
+        stroke-width="3" stroke-linejoin="round"/></svg>
+    </span>
+    <p class="drop-main">把图片拖到这里，或点击选择文件</p>
+    <p class="drop-sub">支持 JPG / PNG / WebP / BMP / TIFF · 可多选 · 只在本机处理</p>
+    <div class="drop-alt">
+      <button type="button" class="btn-ghost" id="img-pick-btn">选择图片</button>
+    </div>
+    <input type="file" id="img-pick" accept="image/jpeg,image/png,image/webp,image/bmp,image/tiff" multiple hidden>
+  </section>
+
+  <section class="actions">
+    <button type="button" class="btn-primary" id="btn-img">开始处理</button>
+    <button type="button" class="btn-ghost" id="btn-img-clear">清空</button>
+  </section>
+
+  <section class="card list-card">
+    <div class="list-head">
+      <h3 id="img-title">图片清单（0）</h3>
+      <p>处理好后逐张可下载，多张另出一键 zip</p>
+    </div>
+    <p class="empty" id="img-empty">先添加一些图片</p>
+    <ul class="filelist" id="img-list"></ul>
+  </section>
+
+  <div class="banner" id="img-banner" hidden role="status"></div>
+  <section class="card list-card" id="img-result-card" hidden>
+    <div class="list-head">
+      <h3>产物</h3>
+      <p id="img-result-sub">保存在输出文件夹，不覆盖旧文件</p>
+    </div>
+    <ul class="filelist" id="img-results"></ul>
+  </section>
+  <p class="statusline" id="img-status" role="status">添加图片后开始。</p>
+</section>
+
+<!-- ================= 工具四: PDF 水印加密 ================= -->
+<section class="pane" id="pane-wm" hidden>
+  <section class="card mode-card" aria-label="PDF 安全功能">
+    <div class="mode-head">
+      <h3>功能</h3>
+      <p>加水印 · 设打开密码 · 去掉自己知道密码的加密</p>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="PDF 安全功能">
+      <button type="button" class="seg-btn is-on" data-wm="watermark"
+              role="radio" aria-checked="true">加水印</button>
+      <button type="button" class="seg-btn" data-wm="encrypt"
+              role="radio" aria-checked="false">加密</button>
+      <button type="button" class="seg-btn" data-wm="decrypt"
+              role="radio" aria-checked="false">解密</button>
+    </div>
+  </section>
+
+  <!-- 水印参数 -->
+  <section class="card field-card" id="wm-fields">
+    <div class="field-row">
+      <div class="field-col" style="flex:2 1 260px">
+        <label class="field-label" for="wm-text">水印文字</label>
+        <input class="field-input" id="wm-text" type="text"
+               value="内部资料 禁止外传" maxlength="40" autocomplete="off">
+        <p class="field-help">支持中文，会以灰色斜角平铺整页</p>
+      </div>
+      <div class="field-col">
+        <label class="field-label" for="wm-opacity">不透明度 %</label>
+        <input class="field-input" id="wm-opacity" type="number"
+               min="3" max="50" value="15">
+        <p class="field-help">15 是淡淡的，30 更显眼</p>
+      </div>
+      <div class="field-col">
+        <label class="field-label" for="wm-angle">角度</label>
+        <input class="field-input" id="wm-angle" type="number"
+               min="-89" max="89" value="45">
+        <p class="field-help">45° 最常见，0° 为水平</p>
+      </div>
+      <div class="field-col">
+        <label class="field-label" for="wm-size">字号</label>
+        <input class="field-input" id="wm-size" type="number"
+               min="10" max="120" value="36">
+        <p class="field-help">按 A4 尺寸估的磅值</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加密参数 -->
+  <section class="card field-card" id="enc-fields" hidden>
+    <div class="field-row">
+      <div class="field-col">
+        <label class="field-label" for="enc-pw">打开密码（必填）</label>
+        <input class="field-input" id="enc-pw" type="password"
+               autocomplete="new-password">
+        <p class="field-help">以后打开这份 PDF 都要输它，请记牢</p>
+      </div>
+      <div class="field-col">
+        <label class="field-label" for="enc-pw2">再输一遍</label>
+        <input class="field-input" id="enc-pw2" type="password"
+               autocomplete="new-password">
+        <p class="field-help">两次不一致会提醒你</p>
+      </div>
+      <div class="field-col">
+        <label class="field-label" for="enc-owner">权限密码（选填）</label>
+        <input class="field-input" id="enc-owner" type="password"
+               autocomplete="new-password">
+        <p class="field-help">限制打印/复制用的，可留空</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 解密参数 -->
+  <section class="card field-card" id="dec-fields" hidden>
+    <div class="field-row">
+      <div class="field-col" style="flex:2 1 300px">
+        <label class="field-label" for="dec-pw">原密码（有打开密码才需要）</label>
+        <input class="field-input" id="dec-pw" type="password"
+               autocomplete="off">
+        <p class="field-help">只能去掉你自己知道密码的加密；没有打开密码的直接添加即可</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card drop" id="wm-drop" tabindex="0" role="button"
+           aria-label="添加 PDF：把文件拖到这里，或按回车选择文件">
+    <span class="drop-badge">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 6 12v10c0
+        11 7.7 20.4 18 22 10.3-1.6 18-11 18-22V12L24 4z" fill="none"
+        stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M16 23h4l2-6 4 12 2-6h4" fill="none" stroke="currentColor"
+        stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <p class="drop-main">把 PDF 拖到这里，或点击选择文件</p>
+    <p class="drop-sub">可多选 · 全部本机处理，密码不出电脑</p>
+    <div class="drop-alt">
+      <button type="button" class="btn-ghost" id="wm-pick-btn">选择文件</button>
+    </div>
+    <input type="file" id="wm-pick" accept=".pdf,application/pdf" multiple hidden>
+  </section>
+
+  <section class="actions">
+    <button type="button" class="btn-primary" id="btn-wm">开始处理</button>
+    <button type="button" class="btn-ghost" id="btn-wm-clear">清空</button>
+  </section>
+
+  <section class="card list-card">
+    <div class="list-head">
+      <h3 id="wm-title">文件清单（0）</h3>
+      <p>处理完逐份可下载</p>
+    </div>
+    <p class="empty" id="wm-empty">先添加 PDF</p>
+    <ul class="filelist" id="wm-list"></ul>
+  </section>
+
+  <div class="banner" id="wm-banner" hidden role="status"></div>
+  <section class="card list-card" id="wm-result-card" hidden>
+    <div class="list-head">
+      <h3>产物</h3>
+      <p>保存在输出文件夹，不覆盖旧文件</p>
+    </div>
+    <ul class="filelist" id="wm-results"></ul>
+  </section>
+  <p class="statusline" id="wm-status" role="status">添加 PDF 后开始。</p>
+</section>
+
+<!-- ================= 工具五: PDF 压缩转图片 ================= -->
+<section class="pane" id="pane-cv" hidden>
+  <section class="card mode-card" aria-label="PDF 压缩转图片功能">
+    <div class="mode-head">
+      <h3>功能</h3>
+      <p>把 PDF 压小，或整份转成图片</p>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="功能">
+      <button type="button" class="seg-btn is-on" data-cv="compress"
+              role="radio" aria-checked="true">压缩体积</button>
+      <button type="button" class="seg-btn" data-cv="toimg"
+              role="radio" aria-checked="false">转成图片</button>
+    </div>
+  </section>
+
+  <!-- 压缩参数 -->
+  <section class="card field-card" id="cv-compress-fields">
+    <label class="field-label">压缩档位</label>
+    <div class="seg" role="radiogroup" aria-label="压缩档位">
+      <button type="button" class="seg-btn" data-level="light"
+              role="radio" aria-checked="false">轻（无损）</button>
+      <button type="button" class="seg-btn is-on" data-level="medium"
+              role="radio" aria-checked="true">中（推荐）</button>
+      <button type="button" class="seg-btn" data-level="strong"
+              role="radio" aria-checked="false">强</button>
+    </div>
+    <p class="field-help">轻=只做无损优化，扫描件常能省不少；中/强=大图
+      重采样（长边 1600/1200、质量 75/55），适合发微信、传邮箱</p>
+  </section>
+
+  <!-- 转图片参数 -->
+  <section class="card field-card" id="cv-toimg-fields" hidden>
+    <div class="field-row">
+      <div class="field-col">
+        <label class="field-label">图片格式</label>
+        <div class="seg" role="radiogroup" aria-label="图片格式">
+          <button type="button" class="seg-btn is-on" data-ifmt2="png"
+                  role="radio" aria-checked="true">PNG</button>
+          <button type="button" class="seg-btn" data-ifmt2="jpeg"
+                  role="radio" aria-checked="false">JPG</button>
+        </div>
+        <p class="field-help">PNG 清晰不偏色；JPG 体积小</p>
+      </div>
+      <div class="field-col">
+        <label class="field-label">清晰度（DPI）</label>
+        <div class="seg" role="radiogroup" aria-label="清晰度">
+          <button type="button" class="seg-btn" data-dpi="96"
+                  role="radio" aria-checked="false">省流</button>
+          <button type="button" class="seg-btn is-on" data-dpi="150"
+                  role="radio" aria-checked="true">标准</button>
+          <button type="button" class="seg-btn" data-dpi="300"
+                  role="radio" aria-checked="false">高清</button>
+        </div>
+        <p class="field-help">150 够日常看；300 打印级（文件大）</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card drop" id="cv-drop" tabindex="0" role="button"
+           aria-label="添加 PDF：把文件拖到这里，或按回车选择文件">
+    <span class="drop-badge">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38V26h4.5v7.5H36
+        V26h4.5V38a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="currentColor"/>
+        <path d="M24 6l9 10h-6v12h-6V16h-6L24 6z" fill="currentColor"/></svg>
+    </span>
+    <p class="drop-main">把 PDF 拖到这里，或点击选择文件</p>
+    <p class="drop-sub">压缩可多选 · 转图片一次一份 · 只在本机处理</p>
+    <div class="drop-alt">
+      <button type="button" class="btn-ghost" id="cv-pick-btn">选择文件</button>
+    </div>
+    <input type="file" id="cv-pick" accept=".pdf,application/pdf" multiple hidden>
+  </section>
+
+  <section class="actions">
+    <button type="button" class="btn-primary" id="btn-cv">开始压缩</button>
+    <button type="button" class="btn-ghost" id="btn-cv-clear">清空</button>
+  </section>
+
+  <section class="card list-card">
+    <div class="list-head">
+      <h3 id="cv-title">文件清单（0）</h3>
+      <p>处理完逐份可下载</p>
+    </div>
+    <p class="empty" id="cv-empty">先添加 PDF</p>
+    <ul class="filelist" id="cv-list"></ul>
+  </section>
+
+  <div class="banner" id="cv-banner" hidden role="status"></div>
+  <section class="card list-card" id="cv-result-card" hidden>
+    <div class="list-head">
+      <h3>产物</h3>
+      <p>保存在输出文件夹，不覆盖旧文件</p>
+    </div>
+    <ul class="filelist" id="cv-results"></ul>
+  </section>
+  <p class="statusline" id="cv-status" role="status">添加 PDF 后开始。</p>
+</section>
+
+</main>
+</div>
+</div>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="app.js"></script>
+<script src="pdf-tool.js"></script>
+<script src="workbench.js"></script>
+<script src="img-tool.js"></script>
+<script src="wm-tool.js"></script>
+<script src="cv-tool.js"></script>
+</body>
+</html>

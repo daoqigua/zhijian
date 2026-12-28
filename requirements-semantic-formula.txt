@@ -1,0 +1,6 @@
+# CPU-only isolated runtime for PP-FormulaNet_plus-L secondary review.
+paddlepaddle==3.3.1
+paddleocr==3.7.0
+paddlex==3.7.2
+tokenizers==0.23.3
+ftfy==6.3.1

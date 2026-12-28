@@ -1,0 +1,61 @@
+# ============================================================
+# 测试集与产物一律不入库
+# 原因：test_pdfs/ 内含 CNKI 期刊论文、IEEE 论文、arXiv 论文（均有版权），
+#       以及两份含真实个人信息的简历 PDF。推送到公开仓库会构成侵权与隐私泄露。
+#       对外可复现的样本请另建 samples/ 目录，只放自制或公有领域文档。
+# ============================================================
+*.pdf
+*.doc
+*.docx
+*.docm
+*.dotx
+*.xlsx
+*.pptx
+
+# 批测产物与历史遗留目录
+_out/
+_out2/
+_out3/
+_out4/
+_out*/
+test_pdfs/
+samples/
+
+# Word 锁文件
+~$*
+
+# ============================================================
+# Python / 通用
+# ============================================================
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 日志与临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Windows 保留名垃圾文件（shell 重定向误创建，会卡住 ripgrep）
+nul
+
+# Semantic local runtimes and artifacts
+.venv*/
+models/
+artifacts/
+.runtime/
+benchmark/generated/
+benchmark/generated*/
+.superpowers/
+dataset/annotations/prefill/
